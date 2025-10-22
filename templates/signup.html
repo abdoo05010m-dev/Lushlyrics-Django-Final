@@ -1,0 +1,33 @@
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static "formStyle.css" %}">
+    <title>Lushlyrics - Sign Up</title>
+</head>
+
+<body>
+    <div class="signup_body">
+        <form class="login_form" method='POST'>
+            {% csrf_token %}
+
+            <span class='label signup-title center-align'>Sign up for free to start listening.</span>
+            
+            {% if form.errors %}
+                <div style="color: #f79862; margin-bottom: 15px;">
+                    Please correct the errors below.
+                </div>
+            {% endif %}
+            
+            {{ form.as_p }}
+
+            <button class='btn btn_log_in' type="submit">Sign up</button>
+            <div class="divider"></div>
+            <p class='label center-align'>Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+        </form>
+    </div>
+    </body>
+
+</html>

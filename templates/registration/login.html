@@ -1,0 +1,39 @@
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://cdn.discordapp.com/icons/715958380556058684/773d6583cd1d7aef41e701783d353aef.webp?size=128" type="image/x-icon">
+    <meta name="description" itemprop="description"
+        content="Play your playlists and favourites tracks, albums, and artists" />
+    <meta name="keywords"
+        content="convert, convert playlists, transfer, syncing, smart links, free, apple music, streaming services" />
+    <link rel="stylesheet" href="{% static "formStyle.css" %}">
+    <title>Lushlyrics - Log In</title>
+</head>
+
+<body>
+    <div class="signup_body">
+        <form class="login_form" method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <h2>Log In to Lushlyrics</h2>
+
+            {{ form.as_p }}
+
+            {% if form.errors and not form.non_field_errors %}
+                <p style="color: red;">Invalid username or password. Please try again.</p>
+            {% endif %}
+
+            <input type="submit" value="Log In" class='btn btn_log_in'>
+            
+            <div class="divider"></div>
+            
+            <p><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+            
+            <p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>.</p>
+        </form>
+    </div>
+</body>
+
+</html>
